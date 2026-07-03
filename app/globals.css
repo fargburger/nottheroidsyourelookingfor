@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #000;
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: none;
+  font-smoothing: none;
+  image-rendering: pixelated;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #0a0a0a 0%, #000 70%),
+    #000;
+}
+
+.crt {
+  position: relative;
+  border: 2px solid #222;
+  box-shadow: 0 0 30px rgba(255,255,255,0.08);
+}
+
+.crt::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(255,255,255,0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+canvas { display: block; background: #000; }
+
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 24px;
+  color: #fff;
+  text-align: center;
+  background: rgba(0,0,0,0.75);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.overlay h1 { font-size: 28px; }
+.overlay button {
+  font-family: inherit;
+  background: #000; color: #fff;
+  border: 2px solid #fff; padding: 12px 18px;
+  cursor: pointer;
+}
+.overlay button:hover { background: #fff; color: #000; }
